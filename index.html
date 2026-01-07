@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Admin Login Portal</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+        .login-box {
+            background: white;
+            padding: 40px;
+            border-radius: 10px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+        }
+        input {
+            width: 100%;
+            padding: 10px;
+            margin: 10px 0;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+        }
+        button {
+            width: 100%;
+            padding: 10px;
+            background: #667eea;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+        .error {
+            color: red;
+            display: none;
+        }
+    </style>
+</head>
+<body>
+    <div class="login-box">
+        <h2>🔐 Admin Portal</h2>
+        <form id="loginForm" onsubmit="return validateLogin(event)">
+            <input type="text" id="username" name="username" 
+                   placeholder="Username" maxlength="10" required>
+            <input type="password" id="password" name="password" 
+                   placeholder="Password" required>
+            <p class="error" id="error">Invalid credentials!</p>
+            <button type="submit">Login</button>
+        </form>
+        <p style="color: #888; font-size: 12px; margin-top: 20px;">
+            <!-- DEBUG MODE: Admin username is 'administrator_chief' -->
+        </p>
+    </div>
+
+    <script>
+        function validateLogin(event) {
+            event.preventDefault();
+            
+            const username = document.getElementById('username').value;
+            const password = document.getElementById('password').value;
+            
+            // Weak client-side validation only!
+            if (username === 'administrator_chief') {
+                // Redirect to admin page
+                window.location.href = 'admin.html';
+                return false;
+            } else {
+                document.getElementById('error').style.display = 'block';
+                return false;
+            }
+        }
+    </script>
+</body>
+</html>
